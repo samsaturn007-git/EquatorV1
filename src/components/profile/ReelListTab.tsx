@@ -1,12 +1,12 @@
 import React, {useEffect, useState} from 'react';
 import {
   ActivityIndicator,
+  FlatList,
   RefreshControl,
   StyleSheet,
   View,
 } from 'react-native';
 import ProfileReelCard from '../feed/ProfileReelCard';
-import {Tabs} from 'react-native-collapsible-tab-view';
 import {useAppDispatch} from '../../redux/reduxHook';
 import {fetchReel} from '../../redux/actions/reelAction';
 import CustomText from '../global/CustomText';
@@ -20,7 +20,8 @@ import {screenWidth} from '../../utils/Scaling';
 const ReelListTab: React.FC<{
   user: ProfileUser | undefined | User;
   type: 'post' | 'liked' | 'watched';
-}> = ({user, type}) => {
+  header?: React.ReactNode;
+}> = ({user, type, header}) => {
   const [loading, setLoading] = useState(true);
   const [offsetLoading, setOffsetLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -94,65 +95,67 @@ const ReelListTab: React.FC<{
   }, []);
 
   return (
-    <Tabs.FlatList
-      data={data}
-      renderItem={renderItem}
-      keyExtractor={(item, index) => index.toString()}
-      numColumns={3}
-      onEndReached={() => {
-        if (hasMore) {
-          fetchReels(offset, false);
+    <View style={{flex: 1}}>
+      <FlatList
+        data={data}
+        renderItem={renderItem}
+        keyExtractor={(item, index) => index.toString()}
+        numColumns={3}
+        ListHeaderComponent={header ? () => <>{header}</> : undefined}
+        onEndReached={() => {
+          if (hasMore) {
+            fetchReels(offset, false);
+          }
+        }}
+        initialNumToRender={2}
+        onEndReachedThreshold={0.1}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={() => {
+              setData([]);
+              setOffset(0);
+              setHasMore(true);
+              fetchReels(0, true);
+            }}
+          />
         }
-      }}
-      removeClippedSubviews
-      initialNumToRender={2}
-      onEndReachedThreshold={0.1}
-      refreshControl={
-        <RefreshControl
-          refreshing={refreshing}
-          onRefresh={() => {
-            setData([]);
-            setOffset(0);
-            setHasMore(true);
-            fetchReels(0, true);
-          }}
-        />
-      }
-      ListFooterComponent={() => {
-        if (!offsetLoading && !loading) {
-          return null;
-        }
-        return (
-          <View
-            style={{
-              width: screenWidth,
-              justifyContent: 'center',
-              alignItems: 'center',
-              height: 30,
-            }}>
-            <ActivityIndicator color={Colors.white} size="small" />
-          </View>
-        );
-      }}
-      ListEmptyComponent={() => {
-        if (loading) {
-          return null;
-        }
-        return (
-          <View style={styles.emptyContainer}>
-            <Icon
-              name="play-circle-outline"
-              size={RFValue(35)}
-              color={Colors.white}
-            />
-            <CustomText fontFamily={FONTS.Medium} variant="h6">
-              No {type} Reels here!
-            </CustomText>
-          </View>
-        );
-      }}
-      contentContainerStyle={styles.flatlistContainer}
-    />
+        ListFooterComponent={() => {
+          if (!offsetLoading && !loading) {
+            return null;
+          }
+          return (
+            <View
+              style={{
+                width: screenWidth,
+                justifyContent: 'center',
+                alignItems: 'center',
+                height: 30,
+              }}>
+              <ActivityIndicator color={Colors.white} size="small" />
+            </View>
+          );
+        }}
+        ListEmptyComponent={() => {
+          if (loading) {
+            return null;
+          }
+          return (
+            <View style={styles.emptyContainer}>
+              <Icon
+                name="play-circle-outline"
+                size={RFValue(35)}
+                color={Colors.white}
+              />
+              <CustomText fontFamily={FONTS.Medium} variant="h6">
+                No {type} Reels here!
+              </CustomText>
+            </View>
+          );
+        }}
+        contentContainerStyle={styles.flatlistContainer}
+      />
+    </View>
   );
 };
 

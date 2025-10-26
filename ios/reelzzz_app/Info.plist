@@ -25,8 +25,8 @@
 		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>YOUR_GOOGLE_IOS_REVERSE_CLIENT_ID</string>
-				<string>fbYOUR_FB_APP_ID</string>
+				<string>com.googleusercontent.apps.468095311818-e4ov7kt0ni5p4227j21403krptp5348t</string>
+				<string>fb1879026733020139</string>
 			</array>
 		</dict>
 		<dict>
@@ -41,9 +41,9 @@
 		</dict>
 	</array>
 	<key>GIDClientID</key>
-	<string>YOUR_GOOGLE_IOS_CLIENT_ID</string>
+	<string>468095311818-e4ov7kt0ni5p4227j21403krptp5348t.apps.googleusercontent.com</string>
 	<key>FacebookAppID</key>
-	<string>YOUR_FB_APP_ID</string>
+	<string>1879026733020139</string>
 	<key>FacebookDisplayName</key>
 	<string>Reelzzz</string>
 	<key>LSApplicationQueriesSchemes</key>

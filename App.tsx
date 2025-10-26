@@ -11,11 +11,11 @@ import {PersistGate} from 'redux-persist/integration/react';
 
 GoogleSignin.configure({
   webClientId:
-    'YOUR_GOOGLE_WEB_CLIENT_ID',
+    '468095311818-pra27rq5u3mq4lsu7l2ko5ppd526q7rp.apps.googleusercontent.com',
   forceCodeForRefreshToken: true,
   offlineAccess: false,
   iosClientId:
-    'YOUR_GOOGLE_IOS_CLIENT_ID',
+    '468095311818-e4ov7kt0ni5p4227j21403krptp5348t.apps.googleusercontent.com',
 });
 
 const App = () => {

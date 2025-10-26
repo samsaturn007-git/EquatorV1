@@ -5,6 +5,7 @@ import {token_storage} from './storage';
 import {GoogleSignin} from '@react-native-google-signin/google-signin';
 import axios from 'axios';
 import {LOGIN} from './API';
+import {appAxios} from './apiConfig';
 import {
   LoginManager,
   AccessToken,
@@ -28,7 +29,26 @@ const handleSignInSuccess = async (res: any, dispatch: any) => {
 };
 
 const handleSignInError = (error: any, data: RegisterData) => {
-  console.log(error);
+  console.log('Login error:', error);
+  
+  // Check if it's a timeout error
+  if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+    Alert.alert(
+      'Connection Timeout',
+      'Unable to connect to server. Please check if the server is running and your network connection.',
+    );
+    return;
+  }
+  
+  // Check if there's no response (network error)
+  if (!error.response) {
+    Alert.alert(
+      'Network Error',
+      'Unable to reach the server. Please check your internet connection and ensure the server is running.',
+    );
+    return;
+  }
+  
   if (error.response.status == 401) {
     navigate('RegisterScreen', {
       ...data,
@@ -47,6 +67,8 @@ export const signInWithGoogle = () => async (dispatch: any) => {
       .post(LOGIN, {
         provider: 'google',
         id_token: idToken,
+      }, {
+        timeout: 30000, // 30 seconds timeout
       })
       .then(async res => {
         await handleSignInSuccess(res, dispatch);
@@ -87,6 +109,8 @@ export const signInWithFacebook = () => async (dispatch: any) => {
                 .post(LOGIN, {
                   provider: 'facebook',
                   id_token: data?.accessToken,
+                }, {
+                  timeout: 30000, // 30 seconds timeout
                 })
                 .then(async res => {
                   await handleSignInSuccess(res, dispatch);

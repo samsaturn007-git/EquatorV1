@@ -6,6 +6,7 @@ import {resetAndNavigate} from '../utils/NavigationUtil';
 
 export const appAxios = axios.create({
   baseURL: BASE_URL,
+  timeout: 30000, // 30 seconds timeout
 });
 
 appAxios.interceptors.request.use(async config => {

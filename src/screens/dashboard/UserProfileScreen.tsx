@@ -84,7 +84,6 @@ const UserProfileScreen: FC = () => {
         </View>
       ) : (
         <Tabs.Container
-          lazy
           cancelLazyFadeIn
           ref={containerRef}
           revealHeaderOnScroll={true}
@@ -99,7 +98,6 @@ const UserProfileScreen: FC = () => {
             onPageSelected: event => {
               setFocusedIndex(event.nativeEvent.position);
             },
-            removeClippedSubviews: true,
           }}
           headerHeight={300}
           renderTabBar={props => (

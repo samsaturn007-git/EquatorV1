@@ -1,8 +1,8 @@
 <resources>
     <string name="app_name">Reelzzz</string>
      <!-- Facebook Config Here -->
-    <string name="facebook_app_id">YOUR_FB_APP_ID</string>
-    <string name="fb_login_protocol_scheme">fbYOUR_FB_APP_ID</string>
-    <string name="facebook_client_token">YOUR_FB_CLIENT_TOKEN</string>
+    <string name="facebook_app_id">1879026733020139</string>
+    <string name="fb_login_protocol_scheme">fb1879026733020139</string>
+    <string name="facebook_client_token">88fe51e1ee08bc6582c56218e4634a15</string>
       <!-- Facebook Config Here -->
 </resources>

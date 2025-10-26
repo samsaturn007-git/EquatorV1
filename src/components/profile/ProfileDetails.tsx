@@ -1,4 +1,4 @@
-import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
+import {View, Text, StyleSheet, TouchableOpacity, Alert} from 'react-native';
 import React from 'react';
 import {useAppDispatch} from '../../redux/reduxHook';
 import {Colors} from '../../constants/Colors';
@@ -39,7 +39,12 @@ const ProfileDetails: React.FC<{user: User}> = ({user}) => {
   const dispatch = useAppDispatch();
 
   const handleEditProfile = () => {
-    //handle edit profile continue
+    // TODO: Navigate to edit profile screen when it's implemented
+    Alert.alert(
+      'Edit Profile',
+      'Edit profile functionality is coming soon!',
+      [{text: 'OK'}]
+    );
   };
 
   const handleLogout = () => {
