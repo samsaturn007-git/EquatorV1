@@ -18,7 +18,7 @@
 </div>
 
 
-Welcome to the Reelzzz App repository! This React Native application for the Reelzzz project. Below, you'll find instructions on how to set up the development environment and configure necessary variables 
+Welcome to the Equator App repository! This React Native application for the Equator project. Below, you'll find instructions on how to set up the development environment and configure necessary variables 
 
 <br />
 
@@ -28,7 +28,7 @@ Welcome to the Reelzzz App repository! This React Native application for the Ree
 
 ### Features
 
-Reelzzz App is a powerful, High-performance Social Media app built using React Native. It features:
+Equator App is a powerful, High-performance Social Media app built using React Native. It features:
 
 * 📸 Photo and Video Record Upload
 * 🗿 Login with Google / Facebook React Native Node JS Mongoose
@@ -50,13 +50,13 @@ Before you begin, make sure you have Node.js and npm installed on your system.Yo
 1. Clone this repository to your local machine:
 
 ```sh
-   git clone https://github.com/Ritik5Prasad/reelzzz_public.git
+   git clone https://github.com/Ritik5Prasad/equator_public.git
 ```
 
 2. Navigate to the project directory:
 
 ```sh
-   cd reelzzz_public
+   cd equator_public
  ```
 
 3. Change the `GOOGLE CLIENT ID` | `FACEBOOK APP CREDENTIALS` | `GIPHY_API_KEY` | :
@@ -84,7 +84,7 @@ npm run android
 npm run ios
 ```
 
-Replace BASE_URL to your cloud deploy reelzzz_app server or local IP address
+Replace BASE_URL to your cloud deploy equator_app server or local IP address
 
 This will install the necessary dependencies and start the server on the specified port.
 

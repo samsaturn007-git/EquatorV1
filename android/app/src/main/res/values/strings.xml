@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Reelzzz</string>
+    <string name="app_name">Equator</string>
      <!-- Facebook Config Here -->
     <string name="facebook_app_id">1879026733020139</string>
     <string name="fb_login_protocol_scheme">fb1879026733020139</string>

@@ -142,7 +142,7 @@ const SplashScreen: FC = () => {
           }}
         />
         <CustomText variant="h3" fontFamily={FONTS.Reelz}>
-          Reelzzz
+          Equator
         </CustomText>
       </View>
     </View>
@@ -152,7 +152,7 @@ const SplashScreen: FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.background,
+    backgroundColor: '#000000',
   },
   imageContainer: {
     flex: 1,

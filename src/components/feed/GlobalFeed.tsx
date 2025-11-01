@@ -1,5 +1,5 @@
 import {View, ImageBackground, StyleSheet, FlatList} from 'react-native';
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useState, useCallback} from 'react';
 import GlobalBg from '../../assets/images/globebg.jpg';
 import {screenHeight, screenWidth} from '../../utils/Scaling';
 import {fetchFeedReel} from '../../redux/actions/reelAction';
@@ -16,6 +16,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import StatsContainer from './StatsContainer';
 import {navigate} from '../../utils/NavigationUtil';
+import {useFocusEffect} from '@react-navigation/native';
 
 function clamp(val: any, min: any, max: any) {
   return Math.min(Math.max(val, min), max);
@@ -39,9 +40,11 @@ const GlobalFeed = () => {
     setLoading(false);
   };
 
-  useEffect(() => {
-    fetchFeed();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      fetchFeed();
+    }, [])
+  );
 
   const pinch = Gesture.Pinch()
     .onStart(() => {

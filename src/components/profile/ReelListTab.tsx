@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useState, useCallback} from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -16,6 +16,7 @@ import {Colors} from '../../constants/Colors';
 import {FONTS} from '../../constants/Fonts';
 import {navigate} from '../../utils/NavigationUtil';
 import {screenWidth} from '../../utils/Scaling';
+import {useFocusEffect} from '@react-navigation/native';
 
 const ReelListTab: React.FC<{
   user: ProfileUser | undefined | User;
@@ -90,9 +91,16 @@ const ReelListTab: React.FC<{
     setOffsetLoading(false);
     setRefreshing(false);
   };
-  useEffect(() => {
-    fetchReels(0, false);
-  }, []);
+  
+  useFocusEffect(
+    useCallback(() => {
+      // Reset state and fetch fresh data when screen comes into focus
+      setData([]);
+      setOffset(0);
+      setHasMore(true);
+      fetchReels(0, false);
+    }, [user?.id, type])
+  );
 
   return (
     <View style={{flex: 1}}>
