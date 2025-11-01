@@ -30,7 +30,7 @@ const LoginScreen:FC = () => {
           end={{x: 1, y: 0.5}}
         />
         <CustomText variant="h2" fontFamily={FONTS.Reelz}>
-          Reelzzz
+          Equator
         </CustomText>
         <LinearGradient
           colors={[`rgba(0,0,0,0)`, Colors.text, `rgba(0,0,0,0)`]}
@@ -62,7 +62,7 @@ const LoginScreen:FC = () => {
 
       <TouchableOpacity style={styles.footerText}>
         <CustomText variant="h8" fontFamily={FONTS.Medium}>
-          Designed and developed by - Ritik Prasad
+          Designed and developed by - Equator™
         </CustomText>
       </TouchableOpacity>
     </CustomSafeAreaView>

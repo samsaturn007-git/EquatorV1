@@ -8,3 +8,11 @@
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
 # Add any project specific keep options here:
+
+# Keep VideoCache classes
+-keep class com.danikula.videocache.** { *; }
+-dontwarn com.danikula.videocache.**
+
+# Keep SLF4J classes
+-keep class org.slf4j.** { *; }
+-dontwarn org.slf4j.**

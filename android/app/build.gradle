@@ -112,6 +112,18 @@ dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
 
+    // SLF4J Android implementation for video caching and other native modules
+    implementation 'org.slf4j:slf4j-api:1.7.36'
+    implementation 'com.github.tony19:logback-android:2.0.0'
+    
+    // AndroidVideoCache for react-native-video-cache
+    implementation('com.danikula:videocache:2.7.1@aar') {
+        transitive = true
+    }
+    // Additional dependencies for AndroidVideoCache
+    implementation 'org.apache.httpcomponents:httpcore:4.4.10'
+    implementation 'com.squareup.okhttp3:okhttp:4.9.3'
+
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")
     } else {

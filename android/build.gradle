@@ -26,11 +26,11 @@ buildscript {
 allprojects {
     repositories {
         mavenLocal()
-        google()
-        jcenter()
-         maven {
+        maven {
             url "$rootDir/../node_modules/react-native-video-cache/android/libs"
         }
+        google()
+        mavenCentral()
     }
 }
 

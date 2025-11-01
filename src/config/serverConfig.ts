@@ -14,14 +14,41 @@ import {Platform} from 'react-native';
 // ==========================================
 
 /**
- * Set this to your computer's local network IP address
+ * List of allowed IP addresses for your development server
+ * Add all your network IPs here (home WiFi, office WiFi, hotspot, etc.)
  * To find your IP:
- * - macOS/Linux: Run `ifconfig | grep "inet " | grep -v 127.0.0.1`
+ * - macOS/Linux: Run `ipconfig getifaddr en0` or `ifconfig | grep "inet " | grep -v 127.0.0.1`
  * - Windows: Run `ipconfig` and look for IPv4 Address
  * 
- * Leave empty to use localhost (only works for simulators)
+ * The app will use the first IP in the list by default.
  */
-export const LOCAL_NETWORK_IP = '192.168.0.104';
+export const ALLOWED_IPS = [
+  '192.168.0.100',   // Current WiFi IP (Active)
+  '192.168.0.101',   // Previous IP
+  '192.168.56.136',  // Old IP
+  // Add more IPs as needed, e.g.:
+  // '192.168.1.100',  // Home WiFi
+  // '10.0.0.50',      // Office WiFi
+];
+
+/**
+ * Manually select which IP to use (index from ALLOWED_IPS array)
+ * Set to null to use the first IP automatically
+ * Example: 0 = first IP, 1 = second IP, etc.
+ * 
+ * Set to 'localhost' to use local development without network IP
+ */
+export const SELECTED_IP_INDEX: number | null = null;
+
+// Uncomment this line to force localhost development (emulator only)
+// export const USE_LOCALHOST = true;
+
+/**
+ * Get the active IP address
+ */
+export const LOCAL_NETWORK_IP = SELECTED_IP_INDEX !== null 
+  ? ALLOWED_IPS[SELECTED_IP_INDEX] 
+  : ALLOWED_IPS[0];
 
 /**
  * Server port
@@ -47,7 +74,12 @@ export const getBaseURL = (): string => {
   // }
 
   if (Platform.OS === 'android') {
-    // Android emulator uses 10.0.2.2 to access host machine's localhost
+    // For real Android devices, use local network IP (same as iOS)
+    // For Android emulator, use 10.0.2.2 as fallback if no IP is set
+    if (LOCAL_NETWORK_IP) {
+      return `http://${LOCAL_NETWORK_IP}:${SERVER_PORT}`;
+    }
+    // Fallback for Android emulator when no IP is configured
     return `http://10.0.2.2:${SERVER_PORT}`;
   }
 
