@@ -1,30 +1,8 @@
-<a href="https://youtu.be/4x8h7r49IkQ?si=a0GwFux3Hr4O8Uam">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./rp_banner.jpeg" />
-    <source media="(prefers-color-scheme: light)" srcset="./rp_banner.jpeg" />
-    <img alt="VisionCamera" src="./rp_banner.jpeg" />
-  </picture>
-</a>
+# Equator Reels Mobile
 
+React Native client for browsing short videos, posting comments and managing profiles.
 
-
-<div >
-  <div align='center'>
-  
-  <h3 align="center">Packed with Brain JS, Lang Chain, Node JS, Express and Mongo DB</h3>
-   <img src="https://skillicons.dev/icons?i=nodejs,express,mongo"/>
-    </div>
-  <div />
-</div>
-
-
-Welcome to the Equator App repository! This React Native application for the Equator project. Below, you'll find instructions on how to set up the development environment and configure necessary variables 
-
-<br />
-
-<div>
-  <img align="right" width="35%" src="./eg.png">
-</div>
+Original project reference [Equator](https://github.com/Ritik5Prasad/equator_public).
 
 ### Features
 
@@ -50,21 +28,16 @@ Before you begin, make sure you have Node.js and npm installed on your system.Yo
 1. Clone this repository to your local machine:
 
 ```sh
-   git clone https://github.com/Ritik5Prasad/equator_public.git
+   git clone https://github.com/samsaturn007-git/equator-reels-mobile.git
 ```
 
 2. Navigate to the project directory:
 
 ```sh
-   cd equator_public
+   cd equator-reels-mobile
  ```
 
-3. Change the `GOOGLE CLIENT ID` | `FACEBOOK APP CREDENTIALS` | `GIPHY_API_KEY` | :
-
-You can checkout the first video of this for configuration process of this 
-setup the server also you are required to watch first video for all external config 
-in this repo you just have to replace all credentials.
-
+3. Configure Google and Facebook sign-in for your app. For Giphy, copy `src/config/giphy.ts` to the ignored `src/config/giphy.native.ts` and supply a restricted public SDK key. Keep server secrets out of the app.
 
 ## Running the App
 
