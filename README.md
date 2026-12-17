@@ -1,76 +1,30 @@
-# Equator Reels Mobile
+# Equator Reels · Mobile
 
-React Native client for browsing short videos, posting comments and managing profiles.
+A React Native client for recording and browsing short videos. A viewer can move from a full-screen reel into its comments, reply to a thread and return to the feed.
 
-Original project reference [Equator](https://github.com/Ritik5Prasad/equator_public).
+**React Native** · **TypeScript** · **Redux Toolkit** · [Companion API](https://github.com/samsaturn007-git/equator-reels-api)
 
-### Features
+## Explore the implementation
 
-Equator App is a powerful, High-performance Social Media app built using React Native. It features:
+- Start in [GlobalFeed](src/components/feed/GlobalFeed.tsx) and follow one video into [ReelItemCard](src/components/feed/ReelItemCard.tsx). These two components separate list behavior from the controls over a single video.
+- Follow text entry in [CommentInput](src/components/comment/CommentInput.tsx) and the rendering of a [thread](src/components/comment/CommentItem.tsx).
+- Inspect [the Redux API layer](src/redux/) to see how the client talks to the backend.
 
-* 📸 Photo and Video Record Upload
-* 🗿 Login with Google / Facebook React Native Node JS Mongoose
-* 📱 Highly optimised Typescript Reel Scroll
-* 🎞️ Streaming Videos / Uploading Videos and Photos (Chunk upload)
-* 🗿 Using High Level Optimisation for react native ( Memoizing , Callbacks)
-* 🧩 [Required Initial Setup Must Watch!!!!](https://www.youtube.com/watch?v=QIZDVvZCuI0) (This initial setup is required for all credentials and setup)
-* 🎨 Hardcore Caching and Memory management
-* 🔍 Fully Typescript
-* 🎞️ GIPHY - gif Implementation
-* ⚡ Mark Pin Comments, Liked By Author, 
-* ❤️ Likes - comments, replies, reels | Follow | Unfollow with Flash Tricks
+## Run on a device
 
-
-## Installation
-
-Before you begin, make sure you have Node.js and npm installed on your system.You have setup configuration  Setup (PREFER CHAPTER 1) 
-
-1. Clone this repository to your local machine:
+1. Install Node.js and the native toolchain for your target. Use Android Studio and a JDK for Android, or Xcode and CocoaPods for iOS.
+2. Start the companion API. Check [serverConfig.ts](src/config/serverConfig.ts) and the API base URL. Android emulators reach the host through `10.0.2.2`, iOS simulators can use `localhost`, and physical devices need a reachable host address.
+3. Configure Google and Facebook sign-in for your app. For GIF search, copy `src/config/giphy.ts` to the ignored `src/config/giphy.native.ts` and supply a restricted public SDK key. Keep signing files and backend secrets local.
 
 ```sh
-   git clone https://github.com/samsaturn007-git/equator-reels-mobile.git
+npm install --legacy-peer-deps
+# On macOS when targeting iOS
+(cd ios && pod install)
+npm start
 ```
 
-2. Navigate to the project directory:
+In a second terminal run `npm run android` or `npm run ios`. Check camera and microphone permissions on a physical device before testing capture and upload.
 
-```sh
-   cd equator-reels-mobile
- ```
+## Credits
 
-3. Configure Google and Facebook sign-in for your app. For Giphy, copy `src/config/giphy.ts` to the ignored `src/config/giphy.native.ts` and supply a restricted public SDK key. Keep server secrets out of the app.
-
-## Running the App
-
-Once you have configured the all files, you can start the server by running:
-
-```sh
-npm install --force
-```
-
-for iOS
-```sh
-cd ios && pod install 
-```
-
-```sh
-npm run android
-npm run ios
-```
-
-Replace BASE_URL to your cloud deploy equator_app server or local IP address
-
-This will install the necessary dependencies and start the server on the specified port.
-
-Please follow up the Videos on youtube for any confusions
-
-## Contributing
-
-If you'd like to contribute to this project, please fork the repository and create a pull request with your changes. We welcome any contributions, whether it's fixing bugs, adding features, or improving documentation.
-
-## License
-
-This project is licensed under the [MIT License](LICENSE), which means you are free to use, modify, and distribute the code as long as you include the original license in your distribution.
-
----
-
-Happy coding! If you have any questions or need further assistance, feel free to reach out to us.
+Adapted from [Equator by Ritik5Prasad](https://github.com/Ritik5Prasad/equator_public). The [original setup walkthrough](https://www.youtube.com/watch?v=QIZDVvZCuI0) covers the native integrations. The upstream documentation references the MIT license. Check upstream terms before redistribution.
